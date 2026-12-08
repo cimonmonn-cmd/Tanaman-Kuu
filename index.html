@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kebun Tanaman Kuu — Teras Lantai 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playwrite+ID:wght@300;400&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <span class="brand-logo">🌱</span>
+        <div>
+          <h1>Kebun Tanaman Kuu</h1>
+          <p class="subtitle">Teras Lantai 2 • Medan (48 Arsip Materi)</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <label class="select-chip" title="Pilih Jenis Tulisan">
+          <span>✍️</span>
+          <select id="fontSelect" aria-label="Pilih Jenis Tulisan">
+            <option value="normal">Normal</option>
+            <option value="cursive">Tegak Bersambung</option>
+          </select>
+        </label>
+
+        <label class="select-chip" title="Pilih Tema Warna">
+          <span>🎨</span>
+          <select id="themeSelect" aria-label="Pilih Tema Warna">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="green">Green</option>
+            <option value="lightblue">Lightblue</option>
+            <option value="red">Red</option>
+            <option value="purple">Purple</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Cari air tirtanadi, aerator batu, cangkang telur sabtu, bunga zinnia, cacing tanah..."
+        autocomplete="off"
+      />
+      <button id="clearSearch" class="clear-btn hidden" aria-label="Hapus pencarian">✕</button>
+    </div>
+
+    <nav class="main-tabs" role="tablist">
+      <button class="main-tab active" data-view="materi">📚 Semua Materi (48)</button>
+      <button class="main-tab" data-view="tools">⚡ Contekan &amp; Kalkulator</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: DAFTAR MATERI -->
+    <section id="viewMateri">
+      <div class="category-pills" id="categoryPills">
+        <button class="pill active" data-cat="all">Semua (48)</button>
+        <button class="pill" data-cat="pupuk">🧪 Pupuk, Air &amp; Tanah (9)</button>
+        <button class="pill" data-cat="anatomi">🔬 Anatomi &amp; Ciri Tanaman (6)</button>
+        <button class="pill" data-cat="pucuk">✂️ Potong Pucuk &amp; Pruning (8)</button>
+        <button class="pill" data-cat="panen">🌶️ Panen &amp; Biji Cabai (2)</button>
+        <button class="pill" data-cat="hama">🛡️ Hama, Penyakit &amp; Ancaman (18)</button>
+        <button class="pill" data-cat="matahari">☀️ Matahari, Pot &amp; Jadwal (5)</button>
+      </div>
+
+      <div id="searchStatus" class="search-status hidden"></div>
+      <div id="docList" class="doc-list"></div>
+    </section>
+
+    <!-- VIEW 2: CONTEKAN & KALKULATOR (TANPA CEKLIS TUGAS) -->
+    <section id="viewTools" class="hidden">
+      <!-- Fitur 1: Kalkulator Takaran -->
+      <div class="tool-card">
+        <div class="tool-header">
+          <span>🧮</span>
+          <h2>Kalkulator Takaran Pot &amp; Larutan</h2>
+        </div>
+        <p class="tool-desc">Pilih ukuran pot atau volume air wadah semprot/siram untuk menghitung dosis otomatis:</p>
+
+        <div class="calc-controls">
+          <label for="potSelect">Pilih Ukuran Pot / Wadah:</label>
+          <select id="potSelect">
+            <option value="besar">Pot Besar (Ø 29 cm • ±9,5 L media)</option>
+            <option value="sedang">Pot Sedang (Ø 22 cm • ±4,6 L media)</option>
+            <option value="kecilA">Pot Kecil A (Ø 13 cm • ±1,2 L media)</option>
+            <option value="kecilB">Pot Kecil B (Ø 15 cm • ±1,4 L media)</option>
+            <option value="w500">Botol Semprot 500 ml (0,5 Liter)</option>
+            <option value="w1000">Wadah / Botol 1.000 ml (1 Liter)</option>
+            <option value="w2000">Gayung / Ember 2.000 ml (2 Liter)</option>
+          </select>
+        </div>
+
+        <div id="calcOutput" class="calc-grid"></div>
+      </div>
+
+      <!-- Fitur Baru 2: Pencari Tanggal Penaburan Cangkang Telur (Sabtu Akhir Bulan) -->
+      <div class="tool-card">
+        <div class="tool-header">
+          <span>🥚</span>
+          <h2>Tanggal Penaburan Cangkang Telur (Sabtu Akhir Bulan)</h2>
+        </div>
+        <p class="tool-desc">Lihat 2 tanggal Sabtu akhir bulan beserta umur mulai tabur dan takaran tiap pot:</p>
+
+        <div class="calc-grid" style="margin-bottom: 10px;">
+          <div class="calc-controls" style="margin-bottom: 0;">
+            <label for="eggYearSelect">Pilih Tahun:</label>
+            <select id="eggYearSelect">
+              <option value="2026">Tahun 2026</option>
+              <option value="2027">Tahun 2027</option>
+            </select>
+          </div>
+          <div class="calc-controls" style="margin-bottom: 0;">
+            <label for="eggMonthSelect">Pilih Bulan:</label>
+            <select id="eggMonthSelect"></select>
+          </div>
+        </div>
+
+        <div id="eggScheduleOutput"></div>
+      </div>
+
+      <!-- Fitur Baru 3: Diagnosis Gejala Cepat -->
+      <div class="tool-card">
+        <div class="tool-header">
+          <span>🩺</span>
+          <h2>Diagnosis Gejala Tanaman (Tanya Gejala Cepat)</h2>
+        </div>
+        <p class="tool-desc">Pilih kondisi daun, bunga, buah, atau tanah yang terlihat di potmu untuk melihat penyebab dan solusi organiknya:</p>
+
+        <div class="calc-controls">
+          <label for="symptomSelect">Pilih Gejala yang Terlihat:</label>
+          <select id="symptomSelect"></select>
+        </div>
+
+        <div id="symptomOutput" class="diag-box"></div>
+      </div>
+
+      <!-- Info Matahari Medan -->
+      <div class="tool-card">
+        <div class="tool-header">
+          <span>☀️</span>
+          <h2>Posisi Matahari Teras Lantai 2 Medan</h2>
+        </div>
+        <div class="calc-controls">
+          <label for="monthSelect">Pilih Bulan:</label>
+          <select id="monthSelect"></select>
+        </div>
+        <div id="sunOutput" class="sun-box"></div>
+      </div>
+
+      <!-- Contekan Dosis Cepat -->
+      <div class="tool-card">
+        <div class="tool-header">
+          <span>⚡</span>
+          <h2>Contekan Dosis, Air Tirtanadi &amp; Panen Cepat</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Racikan / Kegiatan</th>
+                <th>Takaran / Patokan</th>
+                <th>Jadwal &amp; Catatan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Air Keran PDAM Tirtanadi</strong></td>
+                <td>Tampung ember malam → siram sore (+ aerator batu 1–2 jam)</td>
+                <td>Menguapkan gas kaporit &amp; menambah oksigen akar</td>
+              </tr>
+              <tr>
+                <td><strong>POC 2 (Vegetatif)</strong></td>
+                <td>2 sdm (30 ml) / 1 L air</td>
+                <td>Tiap 14 hari (kocor 10–15 cm dari batang)</td>
+              </tr>
+              <tr>
+                <td><strong>POC 2 (Generatif/Buah)</strong></td>
+                <td>3 sdm (45 ml) / 1 L air</td>
+                <td>Tiap 7–10 hari (pagi 06.00–08.00)</td>
+              </tr>
+              <tr>
+                <td><strong>POC 1 (Rebusan + Yakult)</strong></td>
+                <td>2 sdm biang + 1 L rebusan kulit pisang &amp; teh</td>
+                <td>2x seminggu (Senin &amp; Kamis), ke tanah saja</td>
+              </tr>
+              <tr>
+                <td><strong>Kompos Ember Bertutup</strong></td>
+                <td>1 ampas : 2 kardus : 1 tanah (tabur 2–3 cm)</td>
+                <td>Matang 3–4 minggu; aduk tiap 5–7 hari sekali</td>
+              </tr>
+              <tr>
+                <td><strong>Cangkang Telur Halus</strong></td>
+                <td>Besar: 2 sdm | Sedang: 1 sdm | Kecil: 1 sdt</td>
+                <td>Mulai 14–21 HST; rutin 1x/bulan tiap Sabtu akhir bulan</td>
+              </tr>
+              <tr>
+                <td><strong>Pestisida Bawang Putih</strong></td>
+                <td>Cegah 1:20 (50 ml/L) | Serangan 1:10 (100 ml/L)</td>
+                <td>Cegah 1x/minggu; Serangan 2–3x/minggu (pagi/sore)</td>
+              </tr>
+              <tr>
+                <td><strong>Anti Kucing (Pipet/Sedotan)</strong></td>
+                <td>Potong miring 12–15 cm, jarak 3–4 cm</td>
+                <td>Sisakan jarak aman 5–7 cm dari batang utama</td>
+              </tr>
+              <tr>
+                <td><strong>Panen Cabai Segar</strong></td>
+                <td>Petik bertangkai (angkat ke atas) tiap 3–5 hari</td>
+                <td>Pagi (06.30–09.00) / sore (16.30–17.30)</td>
+              </tr>
+              <tr>
+                <td><strong>Cegah Jamur Putih Daun</strong></td>
+                <td>1 sdt baking soda + ½ sdt sabun cair / 1 L air</td>
+                <td>Siram tanah saja (jangan daun sore); semprot pagi 1–2x/minggu</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL BACA MATERI LENGKAP -->
+  <div id="readerModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-sheet">
+      <div class="modal-bar">
+        <span id="modalCategory" class="badge">Kategori</span>
+        <button id="closeModal" class="close-btn" aria-label="Tutup">✕ Tutup</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="prevDocBtn" class="nav-doc-btn">← Sebelumnya</button>
+        <button id="nextDocBtn" class="nav-doc-btn">Berikutnya →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
